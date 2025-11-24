@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-hello-service
+spec:
+  type: NodePort   # NodePort is simple for desktop clusters
+  selector:
+    app: flask-hello
+  ports:
+    - port: 5000
+      targetPort: 5000
+      nodePort: 30007   # optional explicit node port; change if needed
